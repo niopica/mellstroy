@@ -1,0 +1,1530 @@
+/* ===== MELLSTROY CASINO - STREAM PAGE ===== */
+
+.stream-main {
+  padding-top: var(--header-height);
+  min-height: 100vh;
+  background: var(--bg-dark);
+}
+
+.stream-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 32px var(--container-padding);
+  min-height: calc(100vh - var(--header-height));
+  margin-bottom: 80px;
+}
+
+/* Основной плеер */
+.stream-player-section {
+  background: #000000;
+  border-radius: 8px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+
+.stream-player-section > * {
+  position: relative;
+  z-index: 2;
+}
+
+.stream-player {
+  background: #000000;
+  border-radius: 6px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.stream-player > * {
+  position: relative;
+  z-index: 2;
+}
+
+.player-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #000000;
+  border-radius: 6px;
+}
+
+.stream-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: #ffa500;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.stream-stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.viewers {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  font-size: var(--font-size-sm);
+  background: #000000;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.status {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.status.online {
+  background: #ffa500;
+  color: #ffffff;
+}
+
+.status {
+  padding: 4px 12px;
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+}
+
+.status.online {
+  background: rgba(0, 255, 156, 0.2);
+  color: var(--primary-green);
+  border: 1px solid var(--primary-green);
+}
+
+.status.offline {
+  background: rgba(255, 0, 122, 0.2);
+  color: var(--primary-pink);
+  border: 1px solid var(--primary-pink);
+}
+
+/* Видео контейнер */
+.video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #000000;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.main-video-player {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+/* Кастомные контролы */
+.video-controls {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.8);
+  padding: 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 0 0 6px 6px;
+}
+
+.video-container:hover .video-controls {
+  opacity: 1;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.video-control-btn {
+  background: #000000;
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffa500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.video-control-btn:hover {
+  background: #ffa500;
+  transform: scale(1.05);
+  color: #ffffff;
+}
+
+.video-control-btn:active {
+  transform: scale(0.95);
+}
+
+
+.video-control-btn i {
+  font-size: 14px;
+}
+
+.progress-container {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 3px;
+  background: #000000;
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  min-width: 200px;
+}
+
+.video-progress {
+  height: 100%;
+  min-height: 3px;
+  background: #ffa500;
+  border-radius: 2px;
+  width: 0%;
+  transition: width 0.1s ease;
+  display: block;
+  position: relative;
+}
+
+.time-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #ffa500;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+  min-width: 60px;
+}
+
+.volume-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 120px;
+}
+
+.volume-bar {
+  width: 60px;
+  height: 2px;
+  background: #000000;
+  border-radius: 1px;
+  cursor: pointer;
+  position: relative;
+}
+
+.video-volume-progress {
+  height: 100%;
+  background: #ffa500;
+  border-radius: 1px;
+  width: 100%;
+  transition: width 0.1s ease;
+}
+
+.video-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.video-placeholder i {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  color: var(--primary-cyan);
+}
+
+.video-placeholder p {
+  font-size: var(--font-size-lg);
+  margin: 0;
+}
+
+/* Донаты */
+.donations-section {
+  background: #000000;
+  border-radius: 6px;
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-subtitle {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: #ffa500;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+.recent-donations {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.donation-item-recent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: var(--bg-glass);
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  transition: var(--transition-normal);
+}
+
+.donation-item-recent:hover {
+  background: var(--bg-glass-hover);
+  transform: translateX(4px);
+}
+
+.donation-icon-recent {
+  font-size: var(--font-size-lg);
+}
+
+.donation-info-recent {
+  flex: 1;
+}
+
+.donation-amount-recent {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--primary-cyan);
+}
+
+.donation-message-recent {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.donation-user-recent {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+/* Другие стримы */
+.other-streams {
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  padding: 24px;
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  margin-bottom: 100px;
+}
+
+/* Уменьшаем отступы на мобильных устройствах */
+@media (max-width: 768px) {
+  .other-streams {
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+
+  /* Видео на всю ширину экрана на мобильных */
+  .stream-main {
+    padding-top: var(--header-height);
+  }
+
+  .stream-container {
+    padding: 0;
+    margin: 0 0 32px 0;
+  }
+
+  .stream-player-section {
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .stream-player {
+    margin: 0;
+    padding: 16px;
+    border-radius: 0;
+  }
+
+  .video-container {
+    margin: 0;
+    border-radius: 0;
+    aspect-ratio: 9/16; /* Более высокое соотношение для мобильных */
+  }
+
+  .main-video-player {
+    border-radius: 0;
+  }
+}
+
+.streams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.stream-card {
+  background: var(--bg-glass);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--transition-normal);
+  border: 1px solid var(--border-color);
+}
+
+.stream-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--primary-cyan);
+}
+
+.stream-thumbnail {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+}
+
+.stream-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stream-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--transition-normal);
+}
+
+.stream-card:hover .stream-overlay {
+  opacity: 1;
+}
+
+.stream-overlay i {
+  font-size: 2rem;
+  color: var(--text-primary);
+}
+
+.stream-info {
+  padding: 12px;
+}
+
+.stream-info h4 {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin: 0 0 4px 0;
+}
+
+.stream-info .viewers {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+/* Чат */
+.chat-section {
+  background: #000000;
+  border-radius: 6px;
+}
+
+/* Чат для мобильных устройств - скрыт по умолчанию */
+.chat-mobile {
+  display: none;
+}
+
+/* Чат для десктопа - скрыт по умолчанию */
+.chat-desktop {
+  display: none;
+}
+
+/* На десктопе чат должен быть справа от stream-player-section */
+@media (min-width: 769px) {
+  .stream-container {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 32px;
+  }
+
+  .stream-player-section {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* Показываем только десктопный чат */
+  .chat-desktop {
+    display: flex !important;
+    flex-direction: column;
+    height: calc(100vh - var(--header-height) - 48px);
+    background: #000000;
+    border-radius: 6px;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Скрываем мобильный чат */
+  .chat-mobile {
+    display: none !important;
+  }
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  background: #000000;
+  border-radius: 6px;
+}
+
+.chat-header h3 {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: #ffa500;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+.chat-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.chat-toggle:hover {
+  background: var(--bg-glass-hover);
+}
+
+.chat-container {
+  background: #000000;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  position: relative;
+}
+
+.chat-messages {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #000000;
+  border-radius: 6px 6px 0 0;
+  min-height: 0;
+  max-height: calc(100% - 80px);
+}
+
+.chat-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 10px;
+  margin-bottom: 2px;
+  background: #000000;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  animation: chatSlideIn 0.2s ease-out;
+}
+
+.chat-message:hover {
+  background: #333333;
+  transform: translateX(2px);
+}
+
+.chat-message.user {
+  background: #333333;
+}
+
+.chat-message.bot {
+  background: #ffffff;
+}
+
+.chat-message.moderator {
+  background: #333333;
+}
+
+.chat-message.subscriber {
+  background: #333333;
+}
+
+.chat-username {
+  font-size: 11px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-accent);
+  min-width: 60px;
+  flex-shrink: 0;
+}
+
+.chat-username.user {
+  color: var(--primary-cyan);
+}
+
+.chat-username.bot {
+  color: var(--primary-purple);
+}
+
+.chat-username.moderator {
+  color: var(--primary-green);
+}
+
+.chat-username.subscriber {
+  color: var(--primary-gold);
+}
+
+.chat-text {
+  font-size: 12px;
+  color: var(--text-primary);
+  line-height: 1.3;
+  flex: 1;
+  word-wrap: break-word;
+}
+
+.chat-timestamp {
+  font-size: 10px;
+  color: var(--text-muted);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.chat-input-container {
+  display: flex;
+  gap: 8px;
+  padding: 16px;
+  border-top: 1px solid var(--border-color);
+  background: #000000;
+  border-radius: 0 0 6px 6px;
+  flex-shrink: 0;
+  position: sticky;
+  bottom: 0;
+}
+
+.chat-input {
+  flex: 1;
+  padding: 12px 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  backdrop-filter: blur(10px);
+}
+
+.chat-input::placeholder {
+  color: var(--text-muted);
+}
+
+.chat-input:focus {
+  outline: none;
+  border-color: var(--primary-cyan);
+  box-shadow: 0 0 0 2px rgba(0, 224, 255, 0.2);
+}
+
+.chat-send-btn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: var(--gradient-primary);
+  color: var(--text-primary);
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chat-send-btn:hover {
+  transform: scale(1.05);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+  .stream-container {
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+  }
+
+  .streams-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .stream-main .stream-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0;
+  }
+
+  .stream-main .stream-container .stream-player-section {
+    order: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px;
+  }
+
+  /* Скрываем десктопный чат */
+  .stream-main .stream-container .chat-desktop {
+    display: none !important;
+  }
+
+  /* Показываем мобильный чат внутри stream-player-section */
+  .chat-mobile {
+    order: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 400px !important;
+    max-height: 400px !important;
+    padding: 16px !important;
+    background: #000000;
+    border-radius: 6px;
+    margin: 0 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chat-mobile .chat-toggle {
+    display: none !important;
+  }
+
+  .chat-mobile .chat-container {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    position: relative !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .chat-mobile .chat-container .chat-messages {
+    flex: 1 !important;
+    min-height: 0 !important;
+    max-height: calc(100% - 80px) !important;
+    overflow-y: auto !important;
+  }
+
+  .chat-mobile .chat-container .chat-input-container {
+    padding: 12px;
+    gap: 6px;
+    width: 100% !important;
+    box-sizing: border-box;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-shrink: 0 !important;
+    position: sticky !important;
+    bottom: 0 !important;
+    background: #000000 !important;
+    border-top: 1px solid var(--border-color) !important;
+    margin: 0 !important;
+  }
+
+  .chat-mobile .chat-container .chat-input-container .chat-input {
+    padding: 10px 12px;
+    font-size: 14px;
+    min-width: 0;
+    flex: 1;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background: var(--bg-glass);
+    color: var(--text-primary);
+  }
+
+  .chat-mobile .chat-container .chat-input-container .chat-send-btn {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: none;
+    background: var(--gradient-primary);
+    color: var(--text-primary);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Порядок элементов в stream-player-section на мобильных */
+  .stream-player {
+    order: 1 !important;
+  }
+
+  .donations-section {
+    order: 3 !important;
+  }
+
+  .other-streams {
+    order: 4 !important;
+  }
+
+  .player-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stream-stats {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .video-controls {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .stream-input {
+    width: 100%;
+  }
+
+  .streams-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Отступы для донатов и других стримов */
+  .donations-section {
+    margin: 0 16px;
+    padding: 16px;
+  }
+
+  .other-streams {
+    margin: 0 16px 32px 16px;
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Видео на всю ширину экрана на маленьких мобильных */
+  .stream-container {
+    padding: 0;
+    margin: 0 0 24px 0;
+  }
+
+  .stream-player-section {
+    padding: 0;
+    gap: 8px;
+  }
+
+  .stream-player {
+    padding: 8px;
+  }
+
+  .video-container {
+    aspect-ratio: 9/16; /* Еще более высокое соотношение для маленьких экранов */
+  }
+
+  /* Показываем мобильный чат внутри stream-player-section */
+  .chat-mobile {
+    order: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    height: 350px !important;
+    max-height: 350px !important;
+    padding: 12px !important;
+    margin: 0 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chat-mobile .chat-container {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    position: relative !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  .chat-mobile .chat-container .chat-messages {
+    flex: 1 !important;
+    min-height: 0 !important;
+    max-height: calc(100% - 80px) !important;
+    overflow-y: auto !important;
+  }
+
+  .chat-mobile .chat-container .chat-input-container {
+    padding: 12px;
+    gap: 6px;
+    display: flex !important;
+    flex-direction: row !important;
+    width: 100% !important;
+    box-sizing: border-box;
+    flex-shrink: 0 !important;
+    position: sticky !important;
+    bottom: 0 !important;
+    background: #000000 !important;
+    border-top: 1px solid var(--border-color) !important;
+    margin: 0 !important;
+  }
+
+  .chat-mobile .chat-container .chat-input-container .chat-input {
+    padding: 10px 12px;
+    font-size: 14px;
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background: var(--bg-glass);
+    color: var(--text-primary);
+  }
+
+  .chat-mobile .chat-container .chat-input-container .chat-send-btn {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: none;
+    background: var(--gradient-primary);
+    color: var(--text-primary);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chat-mobile .chat-toggle {
+    display: none !important;
+  }
+
+  /* Порядок элементов в stream-player-section на мобильных */
+  .stream-player {
+    order: 1 !important;
+  }
+
+  .donations-section {
+    order: 3 !important;
+  }
+
+  .other-streams {
+    order: 4 !important;
+  }
+
+  /* Отступы для донатов и других стримов на маленьких экранах */
+  .donations-section {
+    margin: 0 8px;
+    padding: 12px;
+  }
+
+  .other-streams {
+    margin: 0 8px 24px 8px;
+    padding: 12px;
+  }
+
+  .stream-title {
+    font-size: var(--font-size-xl);
+  }
+
+  .video-controls {
+    padding: 12px;
+  }
+
+  .chat-messages {
+    padding: 12px;
+  }
+
+  .chat-input-container {
+    padding: 12px;
+    gap: 6px;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .chat-input {
+    padding: 10px 12px;
+    font-size: 14px;
+    min-width: 0;
+    flex: 1;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background: var(--bg-glass);
+    color: var(--text-primary);
+  }
+
+  .chat-send-btn {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: none;
+    background: var(--gradient-primary);
+    color: var(--text-primary);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chat-toggle {
+    display: none;
+  }
+}
+
+/* Анимации чата */
+@keyframes chatSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes chatHighlight {
+  0% {
+    background: rgba(0, 224, 255, 0.1);
+  }
+  50% {
+    background: rgba(0, 224, 255, 0.2);
+  }
+  100% {
+    background: rgba(0, 224, 255, 0.05);
+  }
+}
+
+.chat-message.highlight {
+  animation: chatHighlight 1s ease-out;
+}
+
+.donation-item-recent {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.stream-card {
+  animation: scaleIn 0.3s ease-out;
+}
+
+/* Скроллбар для чата */
+.chat-messages::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+  border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: var(--primary-purple);
+  border-radius: 3px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-cyan);
+}
+
+/* Эффекты для видео */
+.video-player iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: var(--border-radius);
+}
+
+/* Скрытие брендинга YouTube */
+.video-player iframe[src*='youtube.com'] {
+  filter: contrast(1.1) brightness(1.05);
+}
+
+/* Скрытие брендинга Twitch */
+.video-player iframe[src*='twitch.tv'] {
+  filter: contrast(1.1) brightness(1.05);
+}
+
+/* Скрытие брендинга Kick */
+.video-player iframe[src*='kick.com'] {
+  filter: contrast(1.1) brightness(1.05);
+}
+
+/* Состояния загрузки */
+.video-player.loading {
+  position: relative;
+}
+
+.video-player.loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 3px solid var(--primary-cyan);
+  border-top: 3px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Панель смены видео */
+.video-url-panel {
+  position: relative;
+  background: var(--bg-card);
+  border-radius: var(--border-radius-lg);
+  padding: 24px;
+  margin-top: 20px;
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-20px);
+  transition: all 0.3s ease;
+  max-height: 0;
+  overflow: hidden;
+}
+
+.video-url-panel.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  max-height: 500px;
+}
+
+.url-panel-content {
+  /* Стили перенесены в .video-url-panel */
+}
+
+.url-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.url-panel-header h4 {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.close-panel-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.close-panel-btn:hover {
+  background: var(--primary-pink);
+  color: var(--text-primary);
+  transform: scale(1.1);
+}
+
+.url-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.new-url-input {
+  width: 100%;
+  padding: 12px 16px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+  backdrop-filter: blur(10px);
+}
+
+.new-url-input::placeholder {
+  color: var(--text-muted);
+}
+
+.new-url-input:focus {
+  outline: none;
+  border-color: var(--primary-cyan);
+  box-shadow: 0 0 0 2px rgba(0, 224, 255, 0.2);
+}
+
+.url-panel-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.url-panel-info {
+  text-align: center;
+}
+
+.url-panel-info p {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Кнопка настроек */
+.settings-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: rgba(0, 0, 0, 0.7);
+  color: var(--text-secondary);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+  visibility: visible;
+  z-index: 100;
+}
+
+.video-container:hover .settings-btn {
+  opacity: 1;
+  background: var(--primary-cyan);
+  color: var(--text-primary);
+}
+
+.settings-btn:hover {
+  background: var(--primary-cyan);
+  color: var(--text-primary);
+  transform: scale(1.1);
+}
+
+.settings-btn:active {
+  transform: scale(0.95);
+}
+
+/* Анимации для панели */
+.video-url-panel.show .url-panel-content {
+  animation: none; /* Используем CSS transitions вместо keyframes */
+}
+
+/* Скрытие элементов */
+.hidden {
+  display: none !important;
+}
+
+/* Уведомления */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.url-error-message,
+.url-success-message {
+  animation: slideInRight 0.3s ease-out;
+  box-shadow: var(--shadow-card);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Адаптивность для панели */
+@media (max-width: 768px) {
+  .url-panel-content {
+    margin: 20px;
+    padding: 20px;
+    max-width: calc(100% - 40px);
+  }
+
+  .url-panel-actions {
+    flex-direction: column;
+  }
+
+  .url-panel-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .url-panel-content {
+    margin: 10px;
+    padding: 16px;
+    max-width: calc(100% - 20px);
+  }
+
+/* Стили для активного полноэкранного режима */
+.video-container.fullscreen-active {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9999 !important;
+  background: #000 !important;
+}
+
+.video-container.fullscreen-active .main-video-player {
+  width: 100vw !important;
+  height: 100vh !important;
+  object-fit: contain !important;
+}
+
+.video-container.fullscreen-active .video-controls {
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8)) !important;
+  padding: 20px !important;
+  z-index: 10000 !important;
+  opacity: 1 !important;
+}
+
+/* Скрытие контролов при наведении в полноэкранном режиме */
+.video-container.fullscreen-active .video-controls {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.video-container.fullscreen-active:hover .video-controls {
+  opacity: 1;
+}
+
+/* Стили для полноэкранного режима */
+.video-container:-webkit-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  background: #000;
+}
+
+.video-container:-moz-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  background: #000;
+}
+
+.video-container:fullscreen {
+  width: 100vw !important;
+  height: 100vh !important;
+  background: #000;
+}
+
+/* Контролы в полноэкранном режиме */
+.video-container:-webkit-full-screen .video-controls {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  padding: 20px;
+  z-index: 1000;
+}
+
+.video-container:-moz-full-screen .video-controls {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  padding: 20px;
+  z-index: 1000;
+}
+
+.video-container:fullscreen .video-controls {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  padding: 20px;
+  z-index: 1000;
+}
+
+/* Видео в полноэкранном режиме */
+.video-container:-webkit-full-screen .main-video-player {
+  width: 100vw !important;
+  height: 100vh !important;
+  object-fit: contain;
+}
+
+.video-container:-moz-full-screen .main-video-player {
+  width: 100vw !important;
+  height: 100vh !important;
+  object-fit: contain;
+}
+
+.video-container:fullscreen .main-video-player {
+  width: 100vw !important;
+  height: 100vh !important;
+  object-fit: contain;
+}
+
+/* Адаптивность для видеоплеера */
+@media (max-width: 768px) {
+  .video-container {
+    aspect-ratio: 16/9;
+  }
+
+  .video-controls {
+    padding: 15px;
+  }
+
+  .controls-row {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .video-control-btn {
+    width: 35px;
+    height: 35px;
+  }
+
+  .video-control-btn i {
+    font-size: 12px;
+  }
+
+  .progress-container {
+    gap: 8px;
+    min-width: 150px;
+  }
+
+  .progress-bar {
+    height: 5px;
+    min-width: 120px;
+  }
+
+  .volume-container {
+    gap: 6px;
+    min-width: 100px;
+  }
+
+  .volume-bar {
+    width: 60px;
+    height: 3px;
+  }
+
+  .time-display {
+    font-size: 11px;
+    min-width: 70px;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-controls {
+    padding: 12px;
+  }
+
+  .controls-row {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .video-control-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .video-control-btn i {
+    font-size: 11px;
+  }
+
+  .progress-container {
+    gap: 6px;
+    min-width: 120px;
+  }
+
+  .progress-bar {
+    height: 4px;
+    min-width: 100px;
+  }
+
+  .volume-container {
+    gap: 4px;
+    min-width: 80px;
+  }
+
+  .volume-bar {
+    width: 50px;
+    height: 3px;
+  }
+
+  .time-display {
+    font-size: 10px;
+    min-width: 60px;
+  }
+
+  .progress-bar {
+    height: 4px;
+  }
+
+  .volume-bar {
+    width: 50px;
+    height: 3px;
+  }
+
+  .time-display {
+    font-size: 10px;
+  }
+
+  .volume-container {
+    gap: 8px;
+  }
+}
+
+/* Скрываем volume controls на мобильных устройствах */
+@media (max-width: 768px) {
+  .volume-container {
+    display: none !important;
+  }
+}
